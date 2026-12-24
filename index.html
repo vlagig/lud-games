@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8">
+<title>ЛУД GAMES</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
+<meta name="description" content="Бильярд, дурак, монополия, гольф, гонки, рулетка и блэкджек с друзьями по ссылке."><meta name="theme-color" content="#1b1531"><meta name="robots" content="noindex"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-180.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="apple-mobile-web-app-title" content="ЛУД GAMES"><link rel="modulepreload" href="d/app-AWPWQU2Q.js"><style>
+@font-face{font-family:"Yeseva One";font-weight:400;font-display:swap;src:url(d/yeseva-one-cyrillic-400-normal-9cffb38567.woff2) format("woff2");unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}@font-face{font-family:"Yeseva One";font-weight:400;font-display:swap;src:url(d/yeseva-one-latin-400-normal-593184b593.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F,U+20AC}@font-face{font-family:"Golos Text Variable";font-weight:400 900;font-display:swap;src:url(d/golos-text-cyrillic-wght-normal-17d048ca05.woff2) format("woff2");unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}@font-face{font-family:"Golos Text Variable";font-weight:400 900;font-display:swap;src:url(d/golos-text-latin-wght-normal-9a69d0aa47.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F,U+20AC}
+:root{--ink:#fbf0dc;--dim:#c5b9cd;--coral:#ff7350;--night:#1b1531;--panel:rgba(30,22,52,.86);--line:rgba(251,240,220,.16);--sl:env(safe-area-inset-left,0px);--sr:env(safe-area-inset-right,0px);--sb:env(safe-area-inset-bottom,0px);--st:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--night);color:var(--ink);font:16px/1.45 "Golos Text Variable",system-ui,sans-serif;user-select:none;-webkit-user-select:none;overscroll-behavior:none}
+canvas#c{position:fixed;inset:0;width:100%;height:100%;touch-action:none;display:block}
+button,input{font:inherit;color:inherit}button{cursor:pointer;border:0;background:none;padding:0}
+:focus-visible{outline:3px solid #ffd08a;outline-offset:2px}
+[hidden]{display:none!important}
+#menu{position:fixed;inset:0;display:flex;align-items:center;padding:calc(20px + var(--st)) calc(20px + var(--sr)) calc(20px + var(--sb)) calc(clamp(20px,6vw,90px) + var(--sl));background:linear-gradient(90deg,rgba(24,17,46,.93),rgba(24,17,46,.62) 42%,transparent 74%);overflow:auto}
+.sheet{width:min(410px,100%);margin:auto 0}
+h1{font:400 clamp(60px,10vw,104px)/.9 "Yeseva One",Georgia,serif;margin:0 0 10px;letter-spacing:-.02em}
+.sheet p{margin:0 0 22px;color:var(--dim);max-width:34ch}
+.seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;background:rgba(0,0,0,.3);border-radius:14px;padding:4px;margin-bottom:14px}
+.seg button{min-height:44px;border-radius:11px;color:var(--dim);font-size:15px;line-height:1.15;padding:4px}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--night);font-weight:600}
+.big{display:block;width:100%;min-height:54px;border-radius:14px;padding:12px 18px;text-align:left;font-weight:600;font-size:17px;margin-bottom:8px;background:rgba(251,240,220,.1);transition:background .15s}
+.big:hover{background:rgba(251,240,220,.19)}.big.hot{background:var(--coral);color:#2a0d08}.big.hot:hover{background:#ff8767}
+input[type=text]{width:100%;min-height:48px;border-radius:12px;border:1px solid var(--line);background:rgba(0,0,0,.32);padding:8px 14px;font-size:17px;user-select:text;-webkit-user-select:text}
+label{display:block;font-size:14px;color:var(--dim);margin:0 0 6px}
+.field{margin-bottom:14px}.row{display:flex;gap:8px;align-items:stretch}.row>*{flex:1;min-width:0}.row .big{margin:0;text-align:center}
+#code{font:400 58px/1 "Yeseva One",serif;letter-spacing:.1em;margin:6px 0 14px;user-select:text;-webkit-user-select:text}
+.link{color:var(--dim);min-height:44px;text-decoration:underline;text-underline-offset:4px}
+#err{color:#ffb39c;min-height:1.4em;margin:8px 0 0}
+#hud{position:fixed;inset:0;pointer-events:none}#hud>*{pointer-events:auto}
+#score{position:absolute;top:calc(10px + var(--st));left:50%;transform:translateX(-50%);display:flex;gap:6px;pointer-events:none!important;max-width:calc(100% - 128px)}
+.pl{background:var(--panel);border-radius:14px;padding:7px 14px 8px;min-width:148px;opacity:.66;transition:opacity .25s,box-shadow .25s}
+.pl.on{opacity:1;box-shadow:inset 0 -3px var(--coral)}.pl b{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block;max-width:190px;font-size:15px}
+.pl b i{font-style:normal;color:var(--dim);font-weight:400;margin-left:6px}
+.bs{display:flex;gap:3px;height:15px;align-items:center;font-size:13px;color:var(--dim);white-space:nowrap}
+.bs span{width:14px;height:14px;border-radius:50%;box-shadow:inset -2px -2px 3px rgba(0,0,0,.35);flex:none}
+.bs span.out{opacity:.2}
+#tools{position:absolute;top:calc(10px + var(--st));right:calc(10px + var(--sr));display:flex;flex-direction:column;gap:6px}
+#left{position:absolute;top:calc(10px + var(--st));left:calc(10px + var(--sl))}
+.ic{width:46px;height:46px;border-radius:14px;background:var(--panel);display:grid;place-items:center}.ic:hover{background:#3b2c60}.ic svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+#toast{position:absolute;top:calc(84px + var(--st));left:50%;transform:translateX(-50%);background:var(--panel);padding:9px 18px;border-radius:12px;font-weight:600;text-align:center;opacity:0;transition:opacity .3s;pointer-events:none!important;max-width:min(560px,86vw)}
+#toast.show{opacity:1}#toast.foul{background:#a52a24}
+#toast small{display:block;font-weight:400;font-size:14px;color:#f3dfd4}
+#power{position:absolute;right:calc(14px + var(--sr));top:56%;transform:translateY(-50%);width:62px;height:min(46vh,330px);border-radius:18px;background:var(--panel);touch-action:none;cursor:grab}
+#power .tr{position:absolute;inset:10px 24px 10px;border-radius:7px;background:rgba(0,0,0,.4);overflow:hidden}
+#power .fi{position:absolute;inset:0;background:linear-gradient(#ffd08a,#ff7350 55%,#d92b2b);clip-path:inset(0 0 100% 0)}
+#power .kn{position:absolute;left:7px;right:7px;height:34px;top:6px;border-radius:11px;background:var(--ink);display:grid;place-items:center;color:var(--night);font-weight:700;font-size:14px;font-variant-numeric:tabular-nums}
+#spin{position:absolute;left:calc(14px + var(--sl));bottom:calc(14px + var(--sb));display:flex;gap:10px;align-items:flex-end}
+#sb{width:96px;height:96px;border-radius:50%;background:radial-gradient(circle at 36% 30%,#fffaf0,#e9ddc6 62%,#a99a8d);position:relative;touch-action:none;cursor:crosshair;box-shadow:0 0 0 7px var(--panel)}
+#sb::before{content:"";position:absolute;inset:17%;border:1px dashed rgba(60,30,40,.35);border-radius:50%}
+#sb i{position:absolute;width:18px;height:18px;margin:-9px;border-radius:50%;background:var(--coral);left:50%;top:50%;box-shadow:0 1px 4px rgba(0,0,0,.4)}
+#el{width:44px;height:110px;margin-bottom:-7px;border-radius:14px;background:var(--panel);position:relative;touch-action:none;cursor:ns-resize}
+#el span{position:absolute;left:0;right:0;bottom:6px;text-align:center;font-size:13px}
+#el svg{position:absolute;inset:6px 4px 26px;width:36px;height:78px;overflow:visible}
+#fine{position:absolute;bottom:calc(14px + var(--sb));left:50%;transform:translateX(-50%);width:min(300px,34vw);height:46px;border-radius:14px;background:var(--panel);touch-action:none;cursor:ew-resize;overflow:hidden}
+#fine i{position:absolute;inset:10px 0;background:repeating-linear-gradient(90deg,rgba(251,240,220,.5) 0 1.5px,transparent 1.5px 11px)}
+#fine::after{content:"";position:absolute;left:50%;top:5px;bottom:5px;width:3px;margin-left:-1.5px;border-radius:2px;background:var(--coral)}
+#hint{position:absolute;bottom:calc(72px + var(--sb));left:50%;transform:translateX(-50%);font-size:14px;color:var(--ink);text-shadow:0 1px 5px #000,0 0 2px #000;text-align:center;width:min(440px,46vw);pointer-events:none!important}
+#emo{position:absolute;right:calc(88px + var(--sr));bottom:calc(14px + var(--sb));display:flex;gap:4px;background:var(--panel);border-radius:14px;padding:2px 4px}#emo button{font-size:21px;width:38px;height:42px}
+#pop{position:absolute;top:26%;left:50%;font-size:84px;transform:translateX(-50%);pointer-events:none!important;opacity:0}
+#pop small{display:block;font:600 16px "Golos Text Variable",sans-serif;text-align:center}#hud.only>*:not(#toast){display:none}#pop.go{animation:pop 1.9s ease-out}@keyframes pop{0%{opacity:0;transform:translate(-50%,40px) scale(.4)}18%{opacity:1;transform:translate(-50%,0) scale(1.1)}70%{opacity:1}100%{opacity:0;transform:translate(-50%,-70px)}}
+.dlg{position:fixed;inset:0;display:grid;place-items:center;background:rgba(15,10,30,.6);padding:16px;overflow:auto}
+.card{background:#2a1f49;border-radius:22px;padding:26px;width:min(430px,100%)}
+.card h2{font:400 38px/1.05 "Yeseva One",serif;margin:0 0 8px}.card p{margin:0 0 18px;color:var(--dim)}
+.card dl{display:grid;grid-template-columns:auto 1fr;gap:7px 14px;margin:0 0 18px;font-size:15px}.card dt{font-weight:600}.card dd{margin:0;color:var(--dim)}
+.sw{display:flex;gap:10px;margin:0 0 16px}.sw button{width:46px;height:46px;border-radius:50%;border:3px solid transparent}.sw button[aria-pressed=true]{border-color:var(--ink)}
+@media(max-width:620px){#menu{background:linear-gradient(rgba(24,17,46,.3),rgba(24,17,46,.92) 45%)}.pl{min-width:0;padding:6px 9px;width:38vw;max-width:150px}.bs{gap:1.5px}.bs span{width:10px;height:10px}#emo{bottom:calc(140px + var(--sb));right:calc(14px + var(--sr));flex-direction:column}#hint{bottom:calc(140px + var(--sb));width:52vw}#power{top:46%}#fine{left:auto;right:calc(14px + var(--sr));transform:none;width:calc(100vw - 210px)}}
+@media(max-height:460px){#sb{width:78px;height:78px}#el{height:92px}#el svg{height:60px}#power{top:60%;height:56vh}#tools{flex-direction:row}#toast{top:calc(66px + var(--st))}h1{font-size:52px}.sheet p{margin-bottom:10px}.big{min-height:46px;padding:8px 16px}#hint{bottom:calc(64px + var(--sb))}}
+@media(prefers-reduced-motion:reduce){#pop small{display:block;font:600 16px "Golos Text Variable",sans-serif;text-align:center}#hud.only>*:not(#toast){display:none}#pop.go{animation-duration:.01s}}
+h2{font:400 40px/1.05 "Yeseva One",serif;margin:0 0 10px}
+#games{grid-template-columns:repeat(auto-fit,minmax(118px,1fr))}#lgames{grid-template-columns:repeat(auto-fit,minmax(118px,1fr))}
+#mMain h1{font-size:clamp(38px,5.2vw,60px);white-space:nowrap}.pair{display:grid;grid-template-columns:1fr 1fr;gap:10px}.pair .big{text-align:center}.pair .big[hidden]+.big{grid-column:1/-1}
+#hud{z-index:2}#gameRoot{z-index:1}#menu{z-index:3}.dlg{z-index:4}#clip{z-index:5}#botOpts,#lopts{max-height:38vh;overflow:auto;margin:0 0 14px;padding-right:8px;scrollbar-width:thin;scrollbar-color:#7a6a9c transparent}
+#emo.up{bottom:auto;top:52%;right:calc(8px + var(--sr));transform:translateY(-50%);flex-direction:column;opacity:.85}
+#garage{position:fixed;inset:0;z-index:6;background:#1b1531;display:flex;flex-direction:column}#garage>div{flex:1;min-height:0;position:relative}#garage>button{margin:12px auto;width:min(320px,90%);text-align:center}
+#games button,#lgames button{padding-inline:4px;font-size:14px}.pair .big{padding-inline:8px}#mMain .big{min-height:46px}
+#menu.over{background:rgba(24,17,46,.82)}
+#clipX{position:absolute;z-index:2;top:calc(16px + var(--st));right:calc(16px + var(--sr));width:auto;margin:0;padding:10px 20px;background:rgba(24,17,46,.82)}#clipX:hover{background:#ff7350;color:#2a0d08}
+.plc .seg{grid-template-columns:repeat(3,minmax(0,1fr))}.plc button{font-size:14px;min-height:38px}
+#lob{list-style:none;margin:0 0 14px;padding:0}#lob li{display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:44px;border-bottom:1px solid var(--line);font-weight:600}#lob li span{color:var(--dim);font-weight:400;font-size:14px}#lob li button{color:#ffb39c;min-height:44px;font-size:14px}
+#hs{margin:0 0 14px}#code{font-size:54px}
+#score{flex-wrap:nowrap}.pl b s{text-decoration:none;color:var(--ink)}.pl b em{font-style:normal;color:var(--dim);font-weight:400}.pl b u{text-decoration:line-through;color:var(--dim);font-weight:400}
+#score.many .pl{min-width:0;padding:6px 10px}#score.many .pl b{max-width:110px;font-size:14px}#score.many .bs{font-size:12px}
+.cues{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-bottom:12px}.cues button{border-radius:12px;border:3px solid transparent;background:rgba(0,0,0,.3);padding:0 0 5px;font-size:13px;overflow:hidden}.cues button[aria-pressed=true]{border-color:var(--ink)}.cues canvas{display:block;width:100%;height:74px}
+.thumb{display:block;width:100%;max-height:170px;object-fit:cover;border-radius:12px;margin-bottom:10px}#tab p{margin-bottom:12px}#sErr{color:#ffb39c;min-height:1.4em;margin:6px 0}
+#tab input[type=file]{position:absolute;width:1px;height:1px;opacity:0}.up{display:flex;align-items:center;justify-content:center;cursor:pointer;color:var(--ink)}#tab input:focus-visible+.up{outline:3px solid #ffd08a}
+input[type=range]{accent-color:var(--coral);min-height:44px;width:100%}
+#clip{position:fixed;inset:0;z-index:5;background:#000;display:grid;place-items:center}#clip.song{background:linear-gradient(transparent 60%,rgba(10,6,24,.8))}#clip:not(.video) video{opacity:0}#clip video{width:100%;height:100%;object-fit:contain;grid-area:1/1}
+#clipB{position:absolute;left:0;right:0;bottom:0;display:flex;justify-content:space-between;gap:16px;padding:40px calc(24px + var(--sr)) calc(18px + var(--sb)) calc(24px + var(--sl));background:linear-gradient(transparent,rgba(0,0,0,.75));font-size:18px}#clipB b{font:400 28px/1.1 "Yeseva One",serif}#clipB span{font-variant-numeric:tabular-nums;align-self:end}#clipGo{position:relative;grid-area:1/1;width:auto;text-align:center}
+#gameRoot{position:fixed;inset:0;pointer-events:none}
+@media(max-width:620px){#score.many{flex-wrap:wrap;justify-content:center}#score.many .pl{width:auto;padding:4px 8px}#score.many .pl b{max-width:80px;font-size:13px}h2{font-size:32px}}
+@media(max-height:840px){#mMain h1{margin-top:0;margin-bottom:4px;font-size:38px}#mMain #lead{margin:0 0 8px;font-size:14px;line-height:1.3}#mMain .seg{margin-bottom:10px}#mMain .seg button{min-height:34px}#mMain .field{margin-bottom:8px}#mMain .big{min-height:40px;margin-bottom:7px;padding-block:8px}#menu{padding-block:14px}}
+#boot{position:fixed;inset:0;z-index:20;display:grid;place-content:center;gap:10px;text-align:center;background:#1b1531;color:#c5b9cd;transition:opacity .4s}#boot b{font:400 44px/1 "Yeseva One",Georgia,serif;color:#fbf0dc}#boot.off{opacity:0;pointer-events:none}
+.seg.four{grid-template-columns:repeat(4,minmax(0,1fr))}button,label{touch-action:manipulation}
+@media(max-height:520px) and (min-width:680px){#mMain{width:min(860px,100%);display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);column-gap:22px;align-content:start}#mMain>*{grid-column:1}#mMain>h1{grid-row:1}#mMain>#lead{display:none}#mMain>.field{grid-column:2;grid-row:1/3}#mMain>.field label{display:none}#mMain>#games{grid-row:2/5}#mMain>#modes{grid-row:5}#mMain>.plc{grid-row:6/8}#mMain>#bHost{grid-column:2;grid-row:3}#mMain>#bJoin{grid-column:2;grid-row:4}#mMain>.pair{grid-column:2;grid-row:5}#mMain>#bStyle{grid-column:2;grid-row:6}#mMain>.link{grid-column:2;grid-row:7}#mMain .pair .big{font-size:14px}#menu:not(.over):has(#mMain:not([hidden])){background:linear-gradient(90deg,rgba(24,17,46,.93),rgba(24,17,46,.8))}.card{padding:18px}.card h2{font-size:28px}}
+@media(max-width:620px){#mStyle{margin-bottom:0}}
+</style></head><body><div id="boot"><b>ЛУД GAMES</b><span>Загружаю…</span></div>
+<canvas id="c"></canvas>
+<div id="hud" hidden>
+  <div id="score"></div>
+  <div id="left"><button class="ic" id="bMenu" aria-label="Меню"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button></div>
+  <div id="tools">
+    <button class="ic" id="bCam" aria-label="Вид сверху или из-за кия" title="Вид (V)"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="13" height="10" rx="2"/><path d="M16 11l5-3v8l-5-3"/></svg></button>
+    <button class="ic" id="bRep" aria-label="Повтор удара" title="Повтор (R)"><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 3-6.2M4 4v4h4"/></svg></button>
+    <button class="ic" id="bPick" aria-label="Сменить биток" title="Сменить биток" hidden><svg viewBox="0 0 24 24"><circle cx="8" cy="9" r="4.5"/><circle cx="16" cy="15" r="4.5"/></svg></button>
+  </div>
+  <div id="toast" role="status"></div><div id="pop"></div>
+  <div id="hint"></div>
+  <div id="power" role="slider" aria-label="Сила удара" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div class="tr"><div class="fi"></div></div><div class="kn">0</div></div>
+  <div id="spin"><div id="sb" aria-label="Точка удара по битку"><i></i></div><div id="el" aria-label="Наклон кия"><svg viewBox="0 0 36 78"><circle cx="6" cy="70" r="6" fill="#fbf0dc"/><line id="elL" x1="13" y1="70" x2="36" y2="70" stroke="#ff7350" stroke-width="4" stroke-linecap="round"/></svg><span>0°</span></div></div>
+  <div id="fine" aria-label="Точная наводка"><i></i></div>
+  <div id="emo" hidden></div>
+</div>
+<div id="menu"><div class="sheet" id="mMain">
+  <h1>ЛУД GAMES</h1><p id="lead"></p>
+  <div class="field"><label for="name">Твоё имя</label><input type="text" id="name" placeholder="Твоё имя" maxlength="16" autocomplete="off"></div>
+  <div class="seg" id="games" role="group" aria-label="Игра" hidden></div>
+  <div class="seg" id="modes" role="group" aria-label="Режим"></div>
+  <div class="plc" hidden><label>Где играем</label><div class="seg" role="group" aria-label="Где играем"></div></div>
+  <button class="big hot" id="bHost">Создать комнату для друзей</button>
+  <button class="big" id="bJoin">Войти по коду</button>
+  <div class="pair"><button class="big" id="bLocal">За одним экраном</button><button class="big" id="bBot">Против компьютера</button></div>
+  <button class="big" id="bStyle">Мой стиль</button>
+  <button class="link" id="bApp" hidden>Поставить на экран телефона</button>
+  <button class="link" id="bQuit" hidden>Выйти из игры</button>
+</div>
+<div class="sheet" id="mHost" hidden><h2 id="lobT">Комната</h2><div id="code">•••••</div><div class="row" id="lobC"><button class="big" id="bCopy">Скопировать код</button></div>
+  <ul id="lob"></ul><div class="seg" id="lgames" hidden></div><div class="seg" id="lmodes"></div><div class="plc" hidden><label>Где играем</label><div class="seg" role="group" aria-label="Где играем"></div></div><div id="lopts" hidden></div><p id="hs" role="status"></p><button class="big" id="bStyle2">Мой стиль</button><div class="row"><button class="big hot" id="bStart">Начать</button><button class="big" id="bBack1">Выйти</button></div></div>
+<div class="sheet" id="mLocal" hidden><h2>За одним экраном</h2><p>Сколько вас?</p><div class="seg" id="cnt" style="grid-template-columns:repeat(5,1fr)"></div><p id="cntNote"></p><div class="row"><button class="big hot" id="bLocalGo">Начать</button><button class="big" id="bBack4">Назад</button></div></div>
+<div class="sheet" id="mStyle" hidden><h2>Мой стиль</h2><div class="seg" id="tabs"></div><div id="tab"></div><p id="sErr" role="alert"></p><button class="big hot" id="bBack5">Готово</button></div>
+<div class="sheet" id="mJoin" hidden><h2>Войти по коду</h2><p>Введи пять знаков, которые прислал друг.</p><div class="field"><label for="jc">Код игры</label><input type="text" id="jc" maxlength="5" autocomplete="off" autocapitalize="characters" spellcheck="false"></div><div class="row"><button class="big hot" id="bGo">Войти</button><button class="big" id="bBack2">Назад</button></div><p id="err" role="alert"></p></div>
+<div class="sheet" id="mBot" hidden><h2>Против компьютера</h2><p>Насколько сильный соперник?</p><label id="botNl" hidden>Сколько соперников</label><div class="seg" id="botN" hidden style="grid-template-columns:repeat(5,1fr)" aria-label="Сколько соперников"></div><div id="botOpts" hidden></div><button class="big" data-l="0">Новичок</button><button class="big" data-l="1">Крепкий любитель</button><button class="big hot" data-l="2">Мастер</button><button class="link" id="bBack3">Назад</button></div></div>
+<div class="dlg" id="dPause" hidden><div class="card"><h2>Пауза</h2>
+  <div id="pPool"><div class="plc" hidden><label>Где играем</label><div class="seg" role="group" aria-label="Где играем"></div></div><label>Сукно</label><div class="sw" id="cloths"></div>
+  <label>Линия прицела</label><div class="seg" id="aimseg"></div></div>
+  <label for="mv">Музыка: <span id="mt"></span></label><div class="row" style="margin-bottom:14px"><input type="range" id="mv" min="0" max="1" step="0.01"><button class="big" id="bNext" style="flex:0 0 130px">Другая</button></div><label>Графика</label><div class="seg four" id="gseg"></div><button class="big" id="bKick" hidden></button><button class="big" id="bSound"></button><button class="big" id="bFull"></button><button class="big" id="bStyle3">Мой стиль</button><button class="big" id="bHelp">Правила и управление</button><button class="big" id="bLobby2" hidden>В комнату, сменить игру</button><button class="big" id="bExit">Выйти в меню</button><button class="big hot" id="bResume">Продолжить</button></div></div>
+<div class="dlg" id="dHelp" hidden><div class="card" style="width:min(560px,100%)"><h2>Как играть</h2><dl id="hGame">
+  <dt>Прицел</dt><dd>Веди мышью или пальцем по столу. Клик по шару наводит прямо на него. Лента внизу наводит точно, на клавиатуре это стрелки.</dd>
+  <dt>Удар</dt><dd>Потяни шкалу справа вниз и отпусти. Или зажми пробел и отпусти на нужной силе. Вернёшь шкалу к нулю, удара не будет.</dd>
+  <dt>Винт</dt><dd>Точка на белом шаре слева: выше накат, ниже оттяжка, вбок боковой винт. Двойной клик ставит в центр.</dd>
+  <dt>Наклон</dt><dd>Подними кий, чтобы биток прыгнул или пошёл дугой.</dd>
+  <dt>Камера</dt><dd>Колесо или щипок приближает, V меняет вид, R повторяет удар.</dd></dl><p id="rules"></p><button class="big hot" id="bHelpX">Понятно</button></div></div>
+<div class="dlg" id="dApp" hidden><div class="card"><h2>На весь экран</h2><p>Открой игру в Safari, нажми «Поделиться» и выбери «На экран «Домой»». Значок появится рядом с другими приложениями, и игра будет открываться без строки адреса.</p><button class="big hot" id="bAppX">Понятно</button></div></div>
+<div id="gameRoot"></div>
+<div id="clip" hidden><video id="clipV" playsinline disablepictureinpicture></video><button class="big" id="clipX">Закрыть клип</button><div id="clipB"><b id="clipN"></b><span id="clipT"></span></div><button class="big hot" id="clipGo" hidden>Включить клип</button></div>
+<div class="dlg" id="dEnd" hidden><div class="card"><h2 id="eT"></h2><p id="eP"></p><button class="big hot" id="bAgain">Ещё партию</button><button class="big" id="bLobby" hidden>В комнату, сменить игру</button><button class="big" id="bStyle4">Мой стиль</button><button class="big" id="bRep2">Посмотреть последний удар</button><button class="big" id="bExit2">Выйти в меню</button></div></div>
+
+<script>window.WEB=1;window.MEDIA={"tracks":[{"m":"menu","t":"Barque sur le lac","by":"Komiku","f":"music/menu00-794f45f2bd.mp3"},{"m":"menu","t":"City Lights","by":"HoliznaCC0","f":"music/menu01-66ac956a4d.mp3"},{"m":"menu","t":"Chill Out Theme","by":"Komiku","f":"music/menu02-0535d3851b.mp3"},{"m":"menu","t":"Night Driving","by":"HoliznaCC0","f":"music/menu03-dfec52e2cc.mp3"},{"m":"eight","t":"Foggy Headed","by":"HoliznaCC0","f":"music/eight04-dcf34fc6fd.mp3"},{"m":"eight","t":"Laundry On The Wire","by":"HoliznaCC0","f":"music/eight05-ea1d30e233.mp3"},{"m":"eight","t":"Morning Coffee","by":"HoliznaCC0","f":"music/eight06-b4d1563ab2.mp3"},{"m":"eight","t":"Blue Skies","by":"HoliznaCC0","f":"music/eight07-67e9060dda.mp3"},{"m":"eight","t":"Autumn","by":"HoliznaCC0","f":"music/eight08-92dc15bbf1.mp3"},{"m":"eight","t":"Not It","by":"HoliznaCC0","f":"music/eight09-81b712450b.mp3"},{"m":"nine","t":"Jazz 1","by":"HoliznaCC0","f":"music/nine10-451029ed97.mp3"},{"m":"nine","t":"Jazz 2","by":"HoliznaCC0","f":"music/nine11-f37454a532.mp3"},{"m":"nine","t":"Jazz 3","by":"HoliznaCC0","f":"music/nine12-af433bfde5.mp3"},{"m":"nine","t":"Jazz 4","by":"HoliznaCC0","f":"music/nine13-825149c7a8.mp3"},{"m":"nine","t":"Chillin with a drink at the club","by":"Loyalty Freak Music","f":"music/nine14-79b8a73f88.mp3"},{"m":"nine","t":"Smooth jacket","by":"TRG Banks","f":"music/nine15-3cfc271845.mp3"},{"m":"pyramid","t":"Mellow Cafe Vibe","by":"John Bartmann","f":"music/pyramid16-fd17c0910a.mp3"},{"m":"pyramid","t":"Nova Serenade","by":"John Bartmann","f":"music/pyramid17-8dd82f6fc8.mp3"},{"m":"pyramid","t":"Picnic On The Seine","by":"John Bartmann","f":"music/pyramid18-116cd03c18.mp3"},{"m":"pyramid","t":"Another Grappa, Monsieur?","by":"John Bartmann","f":"music/pyramid19-7a95ceaf0d.mp3"},{"m":"pyramid","t":"Du Nord Station Bustle","by":"John Bartmann","f":"music/pyramid20-4fa0da2a29.mp3"},{"m":"pyramid","t":"In the restaurant","by":"Komiku","f":"music/pyramid21-b0688509f4.mp3"},{"m":"durak","t":"Bouncy Gypsy Beats","by":"John Bartmann","f":"music/durak22-30c0504784.mp3"},{"m":"durak","t":"Balkan Gypsy Party","by":"John Bartmann","f":"music/durak23-271c4eb68f.mp3"},{"m":"durak","t":"Robot Gypsy Jazz","by":"John Bartmann","f":"music/durak24-7c2ab25d02.mp3"},{"m":"durak","t":"Gypsy Doo Wop","by":"John Bartmann","f":"music/durak25-2760a1b100.mp3"},{"m":"durak","t":"A pint of rhum","by":"Komiku","f":"music/durak26-8accbcd51c.mp3"},{"m":"durak","t":"Interview in a pub","by":"Komiku","f":"music/durak27-39bccdb2e7.mp3"},{"m":"roulette","t":"Cellar Door","by":"HoliznaCC0","f":"music/roulette00-1314395704.mp3"},{"m":"roulette","t":"Somethings Out There","by":"HoliznaCC0","f":"music/roulette01-e3fb70712e.mp3"},{"m":"roulette","t":"Secret Agent Rock","by":"John Bartmann","f":"music/roulette02-9071439443.mp3"},{"m":"roulette","t":"Static","by":"HoliznaCC0","f":"music/roulette03-8cae772c44.mp3"},{"m":"blackjack","t":"Busted Jazz","by":"HoliznaCC0","f":"music/bj00-7a4b7b1aff.mp3"},{"m":"blackjack","t":"Bohemian Groove","by":"HoliznaCC0","f":"music/bj01-4f175370ea.mp3"},{"m":"blackjack","t":"Jazz 3","by":"HoliznaCC0","f":"music/nine12-af433bfde5.mp3"},{"m":"blackjack","t":"Jazz 4","by":"HoliznaCC0","f":"music/nine13-825149c7a8.mp3"},{"m":"blackjack","t":"Chillin with a drink at the club","by":"Loyalty Freak Music","f":"music/nine14-79b8a73f88.mp3"},{"m":"blackjack","t":"Smooth jacket","by":"TRG Banks","f":"music/nine15-3cfc271845.mp3"},{"m":"blackjack","t":"Mellow Cafe Vibe","by":"John Bartmann","f":"music/pyramid16-fd17c0910a.mp3"},{"m":"blackjack","t":"Nova Serenade","by":"John Bartmann","f":"music/pyramid17-8dd82f6fc8.mp3"},{"m":"race","t":"City In The Rearview","by":"HoliznaCC0","f":"music/race00-f718652df2.mp3"},{"m":"race","t":"Night Life","by":"HoliznaCC0","f":"music/race01-1476cffe37.mp3"},{"m":"race","t":"Broken Hustle","by":"HoliznaCC0","f":"music/race02-1724c04dd8.mp3"},{"m":"race","t":"The night bus","by":"TRG Banks","f":"music/race03-d858a9ea97.mp3"},{"m":"monopoly","t":"Jazz 1","by":"HoliznaCC0","f":"music/nine10-451029ed97.mp3"},{"m":"monopoly","t":"Jazz 2","by":"HoliznaCC0","f":"music/nine11-f37454a532.mp3"},{"m":"monopoly","t":"Jazz 3","by":"HoliznaCC0","f":"music/nine12-af433bfde5.mp3"},{"m":"monopoly","t":"Jazz 4","by":"HoliznaCC0","f":"music/nine13-825149c7a8.mp3"},{"m":"monopoly","t":"Barque sur le lac","by":"Komiku","f":"music/menu00-794f45f2bd.mp3"},{"m":"monopoly","t":"City Lights","by":"HoliznaCC0","f":"music/menu01-66ac956a4d.mp3"},{"m":"monopoly","t":"Busted Jazz","by":"HoliznaCC0","f":"music/bj00-7a4b7b1aff.mp3"},{"m":"monopoly","t":"Bohemian Groove","by":"HoliznaCC0","f":"music/bj01-4f175370ea.mp3"},{"m":"golf","t":"De l'herbe sous les pieds","by":"Komiku","f":"music/golf00-51ea3b8e59.mp3"},{"m":"golf","t":"Champ de tournesol","by":"Komiku","f":"music/golf01-3de5ebfa48.mp3"},{"m":"golf","t":"Mushrooms","by":"Komiku","f":"music/golf02-9f1ccf3255.mp3"},{"m":"golf","t":"Down the river","by":"Komiku","f":"music/golf03-56aa6425fa.mp3"}]};addEventListener('error',function(e){var b=document.getElementById('boot');if(b&&!window.__game)b.lastChild.textContent='Игра не запустилась. Обнови браузер или открой ссылку в Chrome или Safari.'},true)</script><script type="module" src="d/app-AWPWQU2Q.js"></script>
+</body></html>

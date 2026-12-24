@@ -1,0 +1,89 @@
+# Авторы моделей машин
+
+Модели сделали люди ниже, спасибо им. Для игры модели уменьшены, развёрнуты по ходу движения, колёса отделены, часть перекрашена. Лицензии указаны со слов загрузивших.
+
+- `CC BY-NC`: только некоммерческое использование. Продавать игру или зарабатывать на ней с этими машинами нельзя.
+- `CC`: точный вид лицензии в источнике не указан, перед публичным выпуском проверить на странице автора.
+- Названия и марки принадлежат производителям автомобилей, игра с ними не связана.
+
+| Код | Модель | Автор | Лицензия | Страница |
+|---|---|---|---|---|
+| gt3 | Porsche 911 GT3 | ChevroletSS | CC BY | https://sketchfab.com/3d-models/none-78d5c47ab2554c2592b7e499179a0792 |
+| p959 | Porsche 959 | Yakpower | CC BY-SA | https://sketchfab.com/3d-models/none-0530aa8fa4b74427a71c961a5bdd7087 |
+| p930 | Porsche 911 (930) Turbo 1975 | Lexyc16 | CC BY | https://sketchfab.com/3d-models/porsche-911-930-turbo-1975-de1ffd344c41481892511f7fd332c136 |
+| dakar | 2023 Porsche 911 Dakar Rallye Design Package | Ddiaz Design | CC BY | https://sketchfab.com/3d-models/none-3d08be7f0ed04c368d487ee72bc05225 |
+| carrera | 2004 Porsche Carrera GT | Ddiaz Design | CC BY | https://sketchfab.com/3d-models/none-a43be10ac0174dc0a35984c2d41d4058 |
+| cayenne | 2022 Porsche Cayenne Turbo GT | Ddiaz Design | CC BY | https://sketchfab.com/3d-models/74fbea5a4dfc4197839fdd2bf654369a |
+| f40 | Ferrari f40 | Black Snow | CC BY | https://sketchfab.com/3d-models/none-52a66c41cfcd4f999fb1b1c49bf24d70 |
+| laferrari | Ferrari Laferrari / www.vecarz.com | vecarz | CC BY | https://sketchfab.com/3d-models/none-979f7085012e4d6399f38de3f9c39012 |
+| f488 | Ferrari 488 Pista Widebody | Dev365TH | CC BY | https://sketchfab.com/3d-models/none-16c28f5b3ed24991ac3d1208f4a8bc1f |
+| gto | Ferrari 288 GTO | Randomness | CC BY | https://sketchfab.com/3d-models/none-e83da098149746b5a3ba6f1661645b09 |
+| gallardo | Lamborghini Gallardo lp560 | Black Snow | CC BY | https://sketchfab.com/3d-models/none-86691e28bae34cffa896b148c895e58d |
+| countach | Lamborghini Countach lp500s - Special 500k views | SDC PERFORMANCE™️ | CC BY | https://sketchfab.com/3d-models/none-32e9ee8d129e4c2992e1753b4fc3094c |
+| urus | Lamborghini Urus 2018 | Kai Xiang | CC BY | https://sketchfab.com/3d-models/none-32964087f5d24c3e90482724ddfc2fef |
+| range | 2006 Land Rover Range Rover Supercharged | Randomness | CC BY | https://sketchfab.com/3d-models/277cf51a9f95473c85580612651990fd |
+| rrsport | Land Rover Range Rover Sport SVR | Mona x Supercars | CC BY | https://sketchfab.com/3d-models/5462d65acb0e4dca8c20da82360261db |
+| defender | Land Rover Defender 90 Lowpoly | kekomag | CC BY | https://sketchfab.com/3d-models/none-88e5f30687ec4d508cebafa876e014d6 |
+| giulia65 | 1965 Alfa Romeo Giulia Sprint | dagtholander | CC BY | https://sketchfab.com/3d-models/3b30a0277a7b45a58496c843e6588212 |
+| quadri | Alfa Romeo Giulia Quadrifoglio | ijiklvn | CC BY |  |
+| alfa4c | Alfa Romeo 4C | Mona x Supercars | CC BY | https://sketchfab.com/3d-models/93da1386a94744c5bd8a676a09f9d4e9 |
+| quattro | Audi Sport Quattro S1 Group B | Car2022 | CC | https://sketchfab.com/3d-models/2c3209a22a274cc389ce3b0c77caed6a |
+| rs2 | 1995 Audi RS2 Avant | outpiston | CC BY-NC | https://sketchfab.com/3d-models/a36e8d20554c4af1bea5170e43528aa3 |
+| delta | Lancia Delta HF Integrale Martini 1992 | niev | CC | https://sketchfab.com/3d-models/4d40e8f2c6944bacb0d60e22aa0b75d8 |
+| celica | Toyota Celica WRC Carlos Sainz | niev | CC | https://sketchfab.com/3d-models/toyota-celica-wrc-carlos-sainz-02acd33a74ab44d6b97e4f3aab82c5bf |
+| evo6 | Mitsubishi Lancer Evolution 6 / www.vecarz.com | heynic | CC BY 4.0 | https://sketchfab.com/3d-models/mitsubishi-lancer-evolution-6-wwwvecarzcom-c3d5dcd8ff724bc88c46760d92fc5188 |
+| impreza | 1998 Subaru Impreza 22B STi | ddiaz-design | CC BY-NC | https://sketchfab.com/3d-models/1998-subaru-impreza-22b-sti-69fcc7e96cc74acc90daa03b0c133ea4 |
+| p205 | peugeot_205_pikes_peak | Tyler_Dave | CC | https://sketchfab.com/3d-models/67397a7d2165432cae3660abb6ef02f6 |
+| sierra | Ford Sierra Cosworth RS500 | TheTallOne | CC | https://sketchfab.com/3d-models/ford-sierra-cosworth-rs500-4ce93fca01c2461fa27a6dcab7b01aaf |
+| fabia | Skoda Fabia RS WRC / www.vecarz.com | heynic | CC BY 4.0 | https://sketchfab.com/3d-models/skoda-fabia-rs-wrc-wwwvecarzcom-faf858b3ae324e398c15db62bfe015d5 |
+| yaris | Toyota GR Yaris Rally WRC / www.vecarz.com | heynic | CC BY | https://sketchfab.com/3d-models/toyota-gr-yaris-rally-wrc-wwwvecarzcom-1c2ce5ff548f4ab49d72183d1e0f2afe |
+| i20 | Hyundai i20 Wrc / www.vecarz.com | heynic | CC BY 4.0 | https://sketchfab.com/3d-models/hyundai-i20-wrc-wwwvecarzcom-264b618c43594d72967e53d9c61a3452 |
+| e30 | BMW M3 Coupe (E30) 1986 | Lexyc16 | CC BY-NC | https://sketchfab.com/3d-models/bmw-m3-coupe-e30-1986-8fa21fe97a6042a2a09e0b09fd546b91 |
+| e34 | BMW E34 [stance style] | Myedsu | CC BY | https://sketchfab.com/3d-models/ffe1a3a1bcb34e0bb80f1aa41c9edb46 |
+| e36 | 1993 BMW M3 Coupe (E36) | ddiaz-design | CC BY-NC | https://sketchfab.com/3d-models/76401039fa80419ab036bea09acb898d |
+| m5 | 2003 BMW M5 E39 | outpiston | CC BY-NC | https://sketchfab.com/3d-models/87a1187aa393464892810a314de62954 |
+| m4 | BMW m4 CSL 2023 | Black Snow | CC BY | https://sketchfab.com/3d-models/none-26d05968e63b4fc28205cbb9abb0ea41 |
+| m190 | 1990 Mercedes-Benz 190E 2.5-16 Evolution II | outpiston | CC BY-NC | https://sketchfab.com/3d-models/2cb59dfa2f104d1385b184916a93ad6c |
+| gelik | Mercedes Benz G-class W263 | Lexyc16 | CC BY | https://sketchfab.com/3d-models/1a2a52b16cad4e618af347461817895c |
+| supra | Toyota Supra MK4 | samydepapelo3 | CC | https://sketchfab.com/3d-models/3c6d255109cd4ecb882002d6fdccf71b |
+| r34 | Nissan Skyline R34 GT-R | Lexyc16 | CC BY 4.0 | https://sketchfab.com/3d-models/ff8fb2251dfa4bb9979e7022c5a6666c |
+| rx7 | Mazda RX-7 FD | Lexyc16 | CC BY 4.0 | https://sketchfab.com/3d-models/d35ff630df614771b82e7b2f59035b1e |
+| nsx | Honda NSX 1990 | Lexyc16 | CC BY 4.0 | https://sketchfab.com/3d-models/1cc15628a00a4739a6b6c01128927c8d |
+| ae86 | Toyota Corolla AE86 Trueno | Lexyc16 | CC BY 4.0 | https://sketchfab.com/3d-models/fe02fba6302e450ea8424591493341ea |
+| s14 | Nissan 200SX Silvia S14 | Lexyc16 | CC BY 4.0 | https://sketchfab.com/3d-models/f2a917a924734a89a020e7f970e55e7c |
+| mx5 | Mazda Miata MX-5 NA | Lexyc16 | CC BY 4.0 | https://sketchfab.com/3d-models/d51fcd44b74f4daf8012c41e0400c041 |
+| civic | Honda Civic Type R -98 (Free Asset) | tiedtke | CC BY 4.0 | https://sketchfab.com/3d-models/b9604dd71c6546ec842702682019492a |
+| lc200 | Toyota Land Cruiser J200 2017 | David_Holiday | CC BY 4.0 | https://sketchfab.com/3d-models/374e85a6e18743429f6d9c0e7bbffb3c |
+| chiron | 2023 Bugatti Chiron Profilee | DisneyCars | CC BY | https://sketchfab.com/3d-models/6da5092ee455446cb050e4c6b4a3ac05 |
+| veyron | Bugatti Veyron 16.4 Super Sport - Lowpoly | andikapratamaw | CC BY | https://sketchfab.com/3d-models/0ee4c65face949efa4500deb17c79150 |
+| jesko | 2020 Koenigsegg Jesko | Ddiaz Design | CC BY | https://sketchfab.com/3d-models/none-c657f51fb0db43e38fea172dfa385287 |
+| huayra | Pagani Huayra [Free] | Black Snow | CC BY | https://sketchfab.com/3d-models/none-c2d61a9f53a54a229547bb76e4b71e25 |
+| p1 | Mclaren P1 / www.vecarz.com | vecarz | CC BY | https://sketchfab.com/3d-models/none-adae2edc721e4ce7b31c1d06a581e30a |
+| viper | Dodge Viper SRT [Free] | Black Snow | CC BY | https://sketchfab.com/3d-models/b4234b7970fa464faaecaf637acb0912 |
+| shelby | Ford Mustang Shelby GT500 | Jiaxing | CC BY | https://sketchfab.com/3d-models/none-0eaa7a16796540f29461ddae05ecdeb3 |
+| cuda | Plymouth Hemi Cuda 1971 / www.vecarz.com | heynic | CC BY-NC | https://sketchfab.com/heynic |
+| chall | ( FREE ) Dodge Challenger SRT | Lambo_SC04 | CC BY 4.0 | https://sketchfab.com/3d-models/38a1fd572beb433fa2d26d8c1070c8fa |
+| gt40 | Ford GT40 Mark II / www.vecarz.com | vecarz | CC BY | https://sketchfab.com/3d-models/none-16e6376958604b3d83b541ee67f4b4c9 |
+| raptor | Ford F150 Raptor Police | Vehsource | CC BY | https://sketchfab.com/3d-models/none-840ede58ed40499a9cf332e25129f0b2 |
+| hummer | HUMMER H2 | Peter_D | CC BY | https://sketchfab.com/3d-models/none-5cd3ea8eb94c4f5597cc086b2df40e58 |
+| wrangler | VEHICLE - JEEP WRANGLER | Thcyrax | CC BY | https://sketchfab.com/3d-models/5c090410ea544b72a6d265d1ede55795 |
+| l2107 | LADA 2107 | tiunov.se | CC BY | https://sketchfab.com/3d-models/none-31201f80892b404a8e49c272490a664c |
+| l2103 | LADA VAZ-2103 [Zhiguli] | Black Snow | CC BY | https://sketchfab.com/3d-models/none-9d02e433d9dc4b92a271a4c8641b6211 |
+| volvo | Volvo 850 T5 R Estate 1995 | szymonpasterczyk | CC | https://sketchfab.com/3d-models/volvo-850-t5-r-estate-1995-d9f04691f9a94d9daa3d35fdf65ca8b4 |
+| golf2 | 1992 Volkswagen Golf GTI Mk2 | ddiaz-design | CC BY-NC | https://sketchfab.com/3d-models/1fb8f26b105445fbaa98ca2577f7067e |
+| mini | Mini Cooper S Facelift | Car2022 | CC BY 4.0 | https://sketchfab.com/3d-models/2baca439d2494e02b99596014b49ebd3 |
+| beetle | 1963 Volkswagen Beetle | aleksey.matveenko | CC BY | https://sketchfab.com/3d-models/none-f03e5ba5e81b4562958645fe27565f3a |
+| a90 | Audi A90 | Tiaan.Pretorius | CC BY | https://sketchfab.com/3d-models/none-3c21f5beb34345bc834227d708e4d830 |
+| r8 | Audi R8 | wallon | CC BY | https://sketchfab.com/3d-models/none-e17e438f076f4427a58d93aa779edaed |
+| f8 | 2020 Ferrari F8 Tributo | Ddiaz Design | CC BY | https://sketchfab.com/3d-models/8a86c4d634f64f8b8ee836bc93fa6ac8 |
+| g599 | Ferrari 599 GTO | Black Snow | CC BY | https://sketchfab.com/3d-models/none-14b4f6d9f84d4e30be52a2158685d3ff |
+| svj | Lamborghini Aventador SVJ SDC ( FREE ) | SDC PERFORMANCE™️ | CC BY | https://sketchfab.com/3d-models/none-784e4656aca649cca55d6b18740a19b2 |
+| revuelto | Free Lamborghini Revuelto | ALIEEEN | CC BY | https://sketchfab.com/3d-models/none-cf52245eb68f48daa909c7ad2a8deaa3 |
+| p917 | Porsche 917k LM Red / www.vecarz.com | vecarz | CC BY | https://sketchfab.com/3d-models/none-1b0f1751a3064ea1a015cdfceebf7918 |
+| bronco | Ford Bronco | Casacade Models | CC BY | https://sketchfab.com/3d-models/09ebc68dcb634807a9dace7404ce5e66 |
+| escort | 1986 Ford Escort XR3 | Ezo | CC BY | https://sketchfab.com/3d-models/69eb711566834234b5dfbde3c6d4ee0a |
+| hilux | Toyota Hilux 2007 | David_Holiday | CC BY | https://sketchfab.com/3d-models/0234ebed01ee4b87affed0e58673247e |
+| willys | Willys Jeep US Army | SpatialNeglect | CC BY | https://sketchfab.com/3d-models/none-80c3dd34239a402f83e09cd93fe0c6a7 |
+| buggy | Dune Buggy “jump” | XP_Frost | CC BY 4.0 | https://sketchfab.com/XP_Frost |
+| fibug | Sci-Fi Buggy | TiyaMakes | CC BY 4.0 |  |
+| su122 | Tank su122 | mudroljub | CC BY 4.0 |  |
