@@ -1,5 +1,5 @@
 // Второй запуск идёт из памяти устройства. Имена файлов содержат отпечаток содержимого, поэтому старое с новым не путается.
-const C = 'lud-bc0fe01884', D = 'lud-data', CORE = ["d/app-HIXT2PES.js","d/chunk-GWLNK2QS.js","d/yeseva-one-cyrillic-400-normal-9cffb38567.woff2","d/yeseva-one-latin-400-normal-593184b593.woff2","d/golos-text-cyrillic-wght-normal-17d048ca05.woff2","d/golos-text-latin-wght-normal-9a69d0aa47.woff2"];
+const C = 'lud-9263f720c7', D = 'lud-data', CORE = ["d/app-VPHJ2UAK.js","d/chunk-GWLNK2QS.js","d/yeseva-one-cyrillic-400-normal-9cffb38567.woff2","d/yeseva-one-latin-400-normal-593184b593.woff2","d/golos-text-cyrillic-wght-normal-17d048ca05.woff2","d/golos-text-latin-wght-normal-9a69d0aa47.woff2"];
 addEventListener('install', e => { skipWaiting(); e.waitUntil(caches.open(D).then(c => Promise.all(CORE.map(u => c.match(u).then(h => h || c.add(u)))))); });
 addEventListener('activate', e => e.waitUntil((async () => { for (const k of await caches.keys()) if (k.startsWith('lud-') && k !== C && k !== D) await caches.delete(k); await clients.claim(); })()));
 addEventListener('fetch', e => {
